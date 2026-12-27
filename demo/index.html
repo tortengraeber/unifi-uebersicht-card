@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UniFi-Übersicht: Demo mit Beispieldaten</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: Roboto, Arial, sans-serif;
+        background: #fafafa;
+        --card: #fff;
+        --primary-text-color: #212121;
+        --secondary-text-color: #5f6368;
+        --divider-color: #e0e0e0;
+        --primary-color: #0288d1;
+        --success-color: #2e8b57;
+        --warning-color: #c77700;
+        --error-color: #c62828;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #111;
+          --card: #1c1c1c;
+          --primary-text-color: #e1e1e1;
+          --secondary-text-color: #9b9b9b;
+          --divider-color: #333;
+          --primary-color: #29a8e8;
+          --success-color: #4caf7a;
+          --warning-color: #ffa726;
+          --error-color: #ef5350;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="mock.js"></script>
+    <script src="../dist/unifi-uebersicht-card.js"></script>
+    <script>
+      const card = document.createElement("unifi-uebersicht-card");
+      card.setConfig({ title: "Netzwerk", vlans: { 1: "Heimnetz", 2: "Gast", 20: "IoT" } });
+      card.hass = window.mockHass;
+      document.body.append(card);
+    </script>
+  </body>
+</html>
