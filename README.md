@@ -6,12 +6,36 @@ Eine Dashboard-Karte, die dein UniFi-Netzwerk auf einer Seite zeigt. Sie nutzt d
 
 ![Übersicht im dunklen Design](docs/uebersicht-dunkel.png)
 
+## Screenshots
+
+**Geräte und Ports**
+
+![Gateway, Switch und Access Points mit ihren Ports](docs/geraete-ports.png)
+
+**WLAN-Verlauf**
+
+![WLANs mit aufgeklapptem Verlauf der Client-Zahl](docs/wlan-verlauf.png)
+
+**Clients nach VLAN**
+
+![Clients nach VLAN gruppiert](docs/clients-vlan.png)
+
+**Verlauf eines Clients**
+
+![Datenrate und Verbindungszeiten eines Clients](docs/client-verlauf.png)
+
+**Am Handy**
+
+<p>
+  <img src="docs/handy.png" width="32%" alt="Startansicht am Handy" />
+  <img src="docs/handy-clients.png" width="32%" alt="Client-Liste am Handy" />
+  <img src="docs/handy-verlauf.png" width="32%" alt="Client-Verlauf am Handy" />
+</p>
+
 <details>
-<summary>Helles Design, Handy und Client-Verlauf</summary>
+<summary>Helles Design</summary>
 
 ![Übersicht im hellen Design](docs/uebersicht-hell.png)
-![Verlauf eines Clients](docs/client-verlauf.png)
-![Ansicht am Handy](docs/handy.png)
 
 </details>
 

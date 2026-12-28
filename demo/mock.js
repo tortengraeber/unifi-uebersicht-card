@@ -16,8 +16,9 @@
       attributeChangedCallback() {
         const name = this.getAttribute("icon").replace("mdi:", "");
         const url = `https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/${name}.svg`;
-        this.style.background = "currentColor";
-        this.style.webkitMask = this.style.mask = `url(${url}) center/contain no-repeat`;
+        if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+        this.shadowRoot.innerHTML = `<style>i{width:100%;height:100%;background:currentColor;
+          -webkit-mask:url(${url}) center/contain no-repeat;mask:url(${url}) center/contain no-repeat}</style><i></i>`;
       }
     },
   );
@@ -125,11 +126,15 @@
     presence.push([now - 5 * HOUR, online ? "home" : "not_home"]);
     add("device_tracker", `default-${mac}`, online ? "home" : "not_home", { attributes, series: presence });
     if (online) {
+      /* Kurze Lastspitzen tagsüber, nachts fast nichts */
+      const noise = (n) => Math.abs((Math.sin(n * 12.9898 + next) * 43758.5453) % 1);
       const rate = (peak) =>
         Array.from({ length: 2016 }, (_, i) => {
-          const h = (i / 12) % 24;
-          const busy = Math.max(0, Math.sin(((h - 6) / 18) * Math.PI)) * Math.abs(Math.sin(i * 2.3));
-          return [start + i * 300e3, peak * busy];
+          const t = start + i * 300e3;
+          const hour = new Date(t).getHours();
+          const awake = hour >= 7 && hour < 23;
+          const burst = awake && noise(Math.floor(i / 4)) > 0.72 ? 0.2 + 0.8 * noise(i) : 0;
+          return [t, peak * (0.004 + 0.02 * noise(i + 7) * awake + 0.8 * burst)];
         });
       add("sensor", `rx-${mac}`, rx, { unit: "MB/s", series: rate(rx) });
       add("sensor", `tx-${mac}`, tx, { unit: "MB/s", series: rate(tx) });
